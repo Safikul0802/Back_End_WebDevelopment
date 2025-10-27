@@ -1,0 +1,44 @@
+<%- include('partials/head')%>
+
+</head>
+<body class="bg-gray-100">
+ 
+<%- include('partials/nav')%>
+  <main class="min-h-screen bg-gradient-to-b from-red-500 to-red-400 flex items-center justify-center px-6 py-16">
+  <section class="container mx-auto max-w-2xl bg-white shadow-2xl rounded-2xl p-10 border border-gray-100">
+    <h2 class="text-4xl font-extrabold text-red-500 text-center mb-8 drop-shadow-sm">
+      🏠 Registered Homes
+    </h2>
+
+    <div class="text-center mt-10">
+      <a href="/host/add-home"
+         class="inline-block bg-red-500 text-white font-semibold px-8 py-3 rounded-lg shadow-md hover:bg-red-600 transition duration-300">
+         ➕ Add New Home
+      </a>
+    </div>
+    <ul class="divide-y divide-gray-200">
+      <% if (registeredHomes && registeredHomes.length > 0) { %>
+        <% registeredHomes.forEach(home => { %>
+          <li class="py-4 px-6 hover:bg-red-50 transition-colors duration-300 rounded-lg flex items-center justify-between group">
+            <span class="text-lg font-medium text-gray-700 group-hover:text-red-500 transition">
+              <%= home.houseName %>
+            </span>
+            <span class="text-xl text-red-400 group-hover:scale-110 transform transition">
+              🏡
+            </span>
+          </li>
+        <% }) %>
+      <% } else { %>
+        <li class="text-center py-10 text-gray-500 italic">
+          No homes registered yet.
+        </li>
+      <% } %>
+    </ul>
+
+    
+  </section>
+</main>
+
+
+</body>
+</html>
